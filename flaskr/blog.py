@@ -9,6 +9,7 @@ from werkzeug.exceptions import abort
 
 from .auth import login_required
 from .db import get_db
+from .history import save_previous_version
 
 bp = Blueprint("blog", __name__)
 
@@ -101,6 +102,15 @@ def update(id):
             flash(error)
         else:
             db = get_db()
+
+            save_previous_version(
+                id,
+                post["title"],
+                post["body"],
+                title,
+                body,
+            )
+
             db.execute(
                 "UPDATE post SET title = ?, body = ? WHERE id = ?", (title, body, id)
             )
