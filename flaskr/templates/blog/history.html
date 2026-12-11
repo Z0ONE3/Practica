@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}История публикации{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>{{ post['title'] }}</h2>
+
+  <a href="{{ url_for('blog.update', id=post['id']) }}">
+    Вернуться к редактированию
+  </a>
+
+  {% if versions %}
+    {% for version in versions %}
+      <article class="post">
+        <header>
+          <div>
+            <h1>{{ version['title'] }}</h1>
+            <div class="about">
+              Дата изменения: {{ version['changed_at'] }}
+            </div>
+          </div>
+        </header>
+
+        <p class="body">{{ version['body'] }}</p>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>История изменений пока пуста.</p>
+  {% endif %}
+{% endblock %}

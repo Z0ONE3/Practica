@@ -10,6 +10,7 @@ from werkzeug.exceptions import abort
 from .auth import login_required
 from .db import get_db
 from .history import save_previous_version
+from .history import get_post_history
 
 bp = Blueprint("blog", __name__)
 
@@ -118,6 +119,19 @@ def update(id):
             return redirect(url_for("blog.index"))
 
     return render_template("blog/update.html", post=post)
+
+@bp.route("/<int:id>/history")
+@login_required
+def history(id):
+    """Show the edit history of a post."""
+    post = get_post(id)
+    versions = get_post_history(id)
+
+    return render_template(
+        "blog/history.html",
+        post=post,
+        versions=versions,
+    )
 
 
 @bp.route("/<int:id>/delete", methods=("POST",))
