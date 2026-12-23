@@ -6,7 +6,7 @@
 - Источник: https://github.com/pallets/flask
 - Учебный проект: Flask Tutorial
 - Репозиторий разработки: https://github.com/Z0ONE3/Practica
-- Лицензия исходного проеукта: BSD-3C-Clause
+- Лицензия исходного проеукта: BSD-3-Clause
 - Исходный коммит Flask: 49943b5a94413a530761350f04e896f76e8d620e
 
 ## 2. Среда разработки
